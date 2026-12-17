@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول سوسو للفاينل</title>
+<meta name="theme-color" content="#2b2350">
+<link rel="icon" href="soso.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ff; --card:#ffffff; --ink:#2a2540; --muted:#6f6889; --line:#e7e1f7;
+  --brand:#6b6ce7; --brand-soft:#ecebff; --rose:#e86a92; --rose-soft:#fde8ef;
+  --gold:#f5b82e; --green:#2f9e6e; --green-soft:#e3f5ec;
+  --plum:#2b2350; --plum2:#463a86;
+  --r:18px; --shadow:0 10px 30px rgba(60,40,120,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{overflow-x:hidden;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.en{font-family:"Caveat",cursive;direction:ltr;unicode-bidi:isolate}
+button{font:inherit;cursor:pointer}
+
+/* ── الظرف ───────────────────────────── */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  background:radial-gradient(1200px 700px at 50% 30%,#5a4bb0 0%,var(--plum) 60%,#1c1636 100%);
+  transition:opacity .6s ease, visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+.stage{display:flex;flex-direction:column;align-items:center;gap:26px;padding:24px}
+.hint{color:#fff;opacity:.9;font-size:18px;font-weight:500;text-align:center;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.envelope{position:relative;width:min(340px,84vw);aspect-ratio:3/2;border:0;padding:0;background:none;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.envelope:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:12px}
+.env-back{position:absolute;inset:0;background:#d8cffd;border-radius:12px}
+.letter{position:absolute;inset:8% 7% 10%;background:#fffdf8;border-radius:8px;z-index:2;
+  display:grid;place-items:center;transition:transform .8s cubic-bezier(.2,.8,.2,1) .35s}
+.letter span{font-family:"Caveat",cursive;font-size:30px;color:var(--rose)}
+.env-front{position:absolute;inset:0;z-index:3;border-radius:12px;background:#c9bdfb;
+  clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env-front::after{content:"لسوسو";position:absolute;bottom:14%;inset-inline:0;text-align:center;color:var(--plum);font-weight:800;font-size:20px}
+.flap{position:absolute;inset:0 0 auto;height:60%;z-index:4;background:#b9abf7;
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .55s ease, z-index 0s .3s;border-radius:12px 12px 0 0}
+.seal{position:absolute;left:50%;top:50%;z-index:5;width:54px;height:54px;margin:-30px 0 0 -27px;border-radius:50%;
+  background:var(--rose);display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:opacity .3s, transform .3s}
+.envelope.open{animation:none}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0;transform:scale(.4)}
+.envelope.open .letter{transform:translateY(-62%)}
+
+.note{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;pointer-events:none}
+.note::before{content:"";position:absolute;inset:0;background:rgba(28,22,54,.55);backdrop-filter:blur(4px);opacity:0;transition:opacity .5s}
+.note.show::before{opacity:1}
+.note-card{position:relative}
+.note-card{pointer-events:none;width:min(420px,100%);background:#fffdf8;border-radius:24px;padding:34px 26px 26px;text-align:center;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);opacity:0;transform:translateY(40px) scale(.92);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.note.show .note-card{opacity:1;transform:none;pointer-events:auto}
+.note-card h2{margin:14px 0 4px;font-size:30px;font-weight:800;color:var(--plum)}
+.note-card p{margin:0 0 6px;font-size:19px;color:var(--ink)}
+.note-card .en{display:block;font-size:34px;color:var(--rose);margin:12px 0 22px;line-height:1.2}
+.go{border:0;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:18px;padding:13px 34px;box-shadow:0 8px 20px rgba(107,108,231,.4)}
+.go:hover{background:#5859d6}
+
+/* ── الميموجي بالتاج ─────────────────── */
+.ava{position:relative;display:inline-block;line-height:0}
+.ava img{border-radius:50%;display:block}
+.ava svg{position:absolute;top:-14%;right:6%;width:44%;height:auto;color:var(--gold);transform:rotate(14deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+
+/* ── الصفحة ─────────────────────────── */
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+header{display:flex;align-items:center;gap:20px;margin:8px 0 22px}
+header h1{margin:0;font-size:clamp(26px,5vw,36px);font-weight:800;color:var(--plum)}
+header p{margin:2px 0 0;color:var(--muted);font-size:16px}
+
+.love{position:fixed;left:18px;top:50%;transform:translateY(-50%) rotate(-4deg);z-index:5;width:170px;padding:18px 16px;
+  background:#fff6b8;border-radius:4px;box-shadow:0 12px 24px rgba(60,40,120,.18);text-align:center}
+.love::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(232,106,146,.45);transform:rotate(3deg)}
+.love .en{font-size:30px;color:#3b2f6e;line-height:1.15}
+@media (max-width:1180px){
+  .love{position:static;transform:rotate(-1.5deg);width:auto;margin:0 0 22px;padding:14px}
+  .love::before{width:60px;margin-left:-30px}
+}
+
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:26px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.ex b{display:block;font-size:16px}
+.ex small{color:var(--muted);font-size:13px}
+.ex .left{font-size:14px;font-weight:700;margin-top:4px}
+.ex.done{opacity:.55}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sub,var(--brand));border-radius:9px;transition:width .4s}
+
+.week{margin:30px 0 12px;font-size:20px;font-weight:800;color:var(--plum2);display:flex;align-items:center;gap:10px}
+.week::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden}
+.day.today{border:2px solid var(--brand);box-shadow:0 14px 34px rgba(107,108,231,.22)}
+.day.past{opacity:.7}
+.day-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:linear-gradient(90deg,var(--sub-soft,#f3f0ff),transparent)}
+.day-head h3{margin:0;font-size:18px;font-weight:800}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sub,var(--brand));color:#fff}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--rose-soft);color:#b23a62}
+.tag.now{background:var(--brand);color:#fff}
+.count{margin-inline-start:auto;font-size:13px;color:var(--muted)}
+.day-tip{margin:0;padding:0 18px 4px;color:var(--muted);font-size:14.5px}
+.blk{display:grid;grid-template-columns:118px 1fr;gap:4px 14px;padding:10px 18px;border-top:1px dashed var(--line)}
+.blk:first-of-type{border-top:0}
+.when{font-size:14px;font-weight:700;color:var(--muted);padding-top:3px}
+.items{display:flex;flex-direction:column;gap:6px}
+.item{display:flex;align-items:flex-start;gap:10px;font-size:16px}
+.item input{appearance:none;flex:none;width:22px;height:22px;margin-top:2px;border:2px solid #c9c2e4;border-radius:7px;background:#fff;display:grid;place-items:center;transition:all .15s;cursor:pointer}
+.item input:checked{background:var(--green);border-color:var(--green)}
+.item input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item label{cursor:pointer}
+.item input:checked + label{color:var(--muted);text-decoration:line-through;text-decoration-color:#b9b2d2}
+.item .n{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.item.exam{font-weight:800;color:#b23a62}
+.item.exam::before{content:"✍️";width:22px;text-align:center;flex:none}
+.item.rest{color:var(--muted)}
+.item.rest::before{content:"☕";width:22px;text-align:center;flex:none}
+.item.sleep::before{content:"🌙"}
+@media (max-width:560px){.blk{grid-template-columns:1fr}.when{padding-top:0}}
+
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:34px}
+footer .en{font-size:26px;color:var(--rose)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="dialog" aria-label="رسالة لسوسو">
+  <div class="stage">
+    <button class="envelope" id="envelope" aria-label="افتحي الظرف">
+      <span class="env-back"></span>
+      <span class="letter"><span>for Soso</span></span>
+      <span class="env-front"></span>
+      <span class="flap"></span>
+      <span class="seal">❤</span>
+    </button>
+    <div class="hint">اضغطي على الظرف 💌</div>
+  </div>
+</div>
+
+<div class="note" id="note" aria-live="polite">
+  <div class="note-card">
+    <span class="ava" data-size="110"></span>
+    <h2>بالتوفيييق يارب 🤍</h2>
+    <p>وكلّي ثقة فيك، إنك بتجيبينها كلها</p>
+    <span class="en">Go west, go east,<br>Soso is the best ❤️</span>
+    <button class="go" id="go">يلا نبدأ</button>
+  </div>
+</div>
+
+
+<main class="wrap">
+  <header>
+    <span class="ava" data-size="92"></span>
+    <div>
+      <h1>جدول سوسو للفاينل</h1>
+      <p>مادة وحدة كل يوم، وكل ما تخلصين شي علّميه ✔</p>
+    </div>
+  </header>
+
+  <aside class="love" aria-label="رسالة">
+    <span class="en">Good luck, Soso.<br>I love you ❤️</span>
+  </aside>
+
+  <section class="exams" id="exams"></section>
+  <section id="days"></section>
+
+  <footer>
+    <p>الأوقات تقريبية، مشّيها على نومك. المهم يخلص محتوى اليوم في يومه.</p>
+    <p class="en">You've got this, Soso ✨</p>
+  </footer>
+</main>
+
+<script>
+const CROWN = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M248,80a28,28,0,1,0-51.12,15.77l-26.79,33L146,73.4a28,28,0,1,0-36.06,0L85.91,128.74l-26.79-33a28,28,0,1,0-26.6,12L47,194.63A16,16,0,0,0,62.78,208H193.22A16,16,0,0,0,209,194.63l14.47-86.85A28,28,0,0,0,248,80ZM128,40a12,12,0,1,1-12,12A12,12,0,0,1,128,40ZM24,80A12,12,0,1,1,36,92,12,12,0,0,1,24,80ZM220,92a12,12,0,1,1,12-12A12,12,0,0,1,220,92Z"/></svg>';
+document.querySelectorAll('.ava').forEach(el => {
+  const s = el.dataset.size;
+  el.innerHTML = `<img src="soso.webp" width="${s}" height="${s}" alt="سوسو">${CROWN}`;
+});
+
+/* ── الظرف ── */
+const env = document.getElementById('envelope'), intro = document.getElementById('intro'), note = document.getElementById('note');
+env.addEventListener('click', () => {
+  if (env.classList.contains('open')) return;
+  env.classList.add('open');
+  setTimeout(() => { intro.classList.add('gone'); note.classList.add('show'); }, 1300);
+});
+document.getElementById('go').addEventListener('click', () => {
+  note.classList.remove('show');
+  setTimeout(() => { note.style.display = 'none'; }, 500);
+  const t = document.querySelector('.day.today');
+  if (t) setTimeout(() => t.scrollIntoView({behavior:'smooth', block:'start'}), 350);
+});
+
+/* ── البيانات ── */
+const SUB = {
+  inv:  {name:"اللافقاريات",     c:"#6b6ce7", soft:"#ecebff", exam:"2026-12-20T11:00", when:"الأحد ٢٠ ديسمبر، ١١ الصبح"},
+  tc:   {name:"زراعة الأنسجة",   c:"#e86a92", soft:"#fde8ef", exam:"2026-12-21T08:30", when:"الاثنين ٢١ ديسمبر، ٨:٣٠ الصبح"},
+  zoo:  {name:"علم الحيوان",     c:"#2f9e6e", soft:"#e3f5ec", exam:"2026-12-22T08:30", when:"الثلاثاء ٢٢ ديسمبر، ٨:٣٠ الصبح"},
+  para: {name:"الطفيليات",       c:"#e08a1e", soft:"#fdf0dc", exam:"2026-12-27T11:00", when:"الأحد ٢٧ ديسمبر، ١١ الصبح"},
+  bio:  {name:"الكيمياء الحيوية", c:"#2f7fc1", soft:"#e2effa", exam:"2026-12-28T11:00", when:"الاثنين ٢٨ ديسمبر، ١١ الصبح"},
+};
+// T = بند يتعلّم، X = اختبار، Z = راحة أو نوم
+const T = (id, s, text, n) => ({id, s, text, n});
+const X = s => ({x:s});
+const Z = (text, sleep) => ({z:text, sleep});
+
+const DAYS = [
+ {w:1, d:"2026-12-17", l:"الخميس ١٧ ديسمبر", s:"tc", tip:"أول قراءة لكل الشباتر. في كل شابتر ابدئي بالأجزاء اللي قالت الدكتورة إنها مهمة، واكتبي كل مصطلح يمر عليك في ورقة وحدة، هذي بتصير ورقة سؤال التوصيل.", b:[
+   {w:"الصبح", t:[T("tc1","tc","الشابتر ١","١٦–٢٠ سلايد"), T("tc2","tc","الشابتر ٢"), T("tc3","tc","الشابتر ٣")]},
+   {w:"العصر", t:[T("tc4","tc","الشابتر ٤"), T("tc5","tc","الشابتر ٥"), T("tc6","tc","الشابتر ٦")]},
+   {w:"الليل", t:[T("tc7","tc","الشابتر ٧"), T("tc8","tc","الشابتر ٨"), T("tc9","tc","الشابتر ٩")]}]},
+ {w:1, d:"2026-12-18", l:"الجمعة ١٨ ديسمبر", s:"inv", tip:"المقرر: المحاضرة ١ والمحاضرات من ٦ إلى ٩. كل محاضرة تقريباً ١٥ إلى ٢٠ سلايد.", b:[
+   {w:"الصبح", t:[T("inv1","inv","المحاضرة ١، كانت في الميد"), T("inv6","inv","المحاضرة ٦")]},
+   {w:"العصر", t:[T("inv7","inv","المحاضرة ٧"), T("inv8","inv","المحاضرة ٨")]},
+   {w:"الليل", t:[T("inv9","inv","المحاضرة ٩"), T("invdraw","inv","الرسمتين اللي حددتهم الدكتورة: ارسميهم واكتبي البيانات بالإنجليزي")]}]},
+ {w:1, d:"2026-12-19", l:"السبت ١٩ ديسمبر", s:"inv", tip:"يوم مراجعة وخفيف. إذا خلصتي بدري ارتاحي، بكرة اختبار وبعده على طول زراعة الأنسجة.", b:[
+   {w:"الصبح", t:[T("invr","inv","مراجعة المحاضرات الخمس")]},
+   {w:"العصر", t:[T("invdraw2","inv","الرسمتين من الذاكرة بدون ما تشوفين، وبعدها صححي نفسك"), T("invterms","inv","المصطلحات الإنجليزية")]},
+   {w:"الليل", t:[T("invtf","inv","مرّي على أسئلة الميد والكويزات لو عندك"), Z("نوم بدري", true)]}]},
+ {w:1, d:"2026-12-20", l:"الأحد ٢٠ ديسمبر", s:"inv", s2:"tc", tip:"بعد الاختبار اليوم كله لزراعة الأنسجة. اختبارها بكرة الساعة ٨:٣٠ الصبح، فلا تسهرين.", b:[
+   {w:"قبل الاختبار", t:[T("invlast","inv","نظرة على الرسمتين والمصطلحات")]},
+   {w:"١١ الصبح", t:[X("inv")]},
+   {w:"بعده", t:[Z("غدا وراحة ساعتين")]},
+   {w:"العصر", t:[T("tcr1","tc","مراجعة زراعة الأنسجة، الشابتر ١ إلى ٥")]},
+   {w:"الليل", t:[T("tcr2","tc","مراجعة الشابتر ٦ إلى ٩"), T("tcterms","tc","ورقة المصطلحات كاملة، وجاوبي لنفسك أسئلة قصيرة"), Z("نوم بدري", true)]}]},
+ {w:1, d:"2026-12-21", l:"الاثنين ٢١ ديسمبر", s:"tc", s2:"zoo", tip:"بعد الاختبار ارتاحي، وعلم الحيوان ليلته مثل ما تحبين.", b:[
+   {w:"قبل الاختبار", t:[T("tclast","tc","ورقة المصطلحات بس")]},
+   {w:"٨:٣٠ الصبح", t:[X("tc")]},
+   {w:"بعده", t:[Z("نوم أو راحة، صحيتي بدري", true)]},
+   {w:"العصر", t:[T("zoo1","zoo","علم الحيوان، من سلايد ١٣٣ إلى ١٦٦","٣٤ سلايد")]},
+   {w:"الليل", t:[T("zoo2","zoo","من سلايد ١٦٧ إلى ٢٠٠","٣٤ سلايد"), T("zoopages","zoo","مراجعة الصفحات اللي حددتها الدكتورة"), Z("نوم بدري", true)]}]},
+ {w:1, d:"2026-12-22", l:"الثلاثاء ٢٢ ديسمبر", s:"zoo", s2:"bio", tip:"آخر اختبار في الأسبوع الأول 🎉 بعده راحة، وفي الليل بس جهّزي الكيمياء الحيوية بدون مذاكرة.", b:[
+   {w:"قبل الاختبار", t:[T("zoolast","zoo","نظرة سريعة على الصفحات المحددة")]},
+   {w:"٨:٣٠ الصبح", t:[X("zoo")]},
+   {w:"بعده", t:[Z("راحة باقي اليوم، تستاهلين")]},
+   {w:"الليل", t:[T("bioprep","bio","تأكدي من مقرر الكيمياء الحيوية، واجمعي السلايدات وقسميها ثلاث أجزاء متساوية")]}]},
+ {w:2, d:"2026-12-23", l:"الأربعاء ٢٣ ديسمبر", s:"bio", tip:"خفتي من هالمادة، عشان كذا أخذت ثلاث أيام. افهمي قبل ما تحفظين، وكل شي يلخبطك اكتبيه في ورقة.", b:[
+   {w:"الصبح والعصر", t:[T("bio1","bio","الجزء الأول")]},
+   {w:"الليل", t:[T("bio1n","bio","ورقة ملخص للجزء الأول: المصطلحات والأشياء اللي لخبطتك")]}]},
+ {w:2, d:"2026-12-24", l:"الخميس ٢٤ ديسمبر", s:"bio", b:[
+   {w:"الصبح والعصر", t:[T("bio2","bio","الجزء الثاني")]},
+   {w:"الليل", t:[T("bio2n","bio","ورقة ملخص للجزء الثاني")]}]},
+ {w:2, d:"2026-12-25", l:"الجمعة ٢٥ ديسمبر", s:"bio", b:[
+   {w:"الصبح والعصر", t:[T("bio3","bio","الجزء الثالث")]},
+   {w:"الليل", t:[T("bio3n","bio","ورقة ملخص للجزء الثالث"), T("bio1r","bio","مراجعة سريعة للجزء الأول")]}]},
+ {w:2, d:"2026-12-26", l:"السبت ٢٦ ديسمبر", s:"para", tip:"شابتر واحد ٨٢ سلايد، وأول ٣٥ تعرفينها من الميد.", b:[
+   {w:"الصبح", t:[T("para1","para","من سلايد ١ إلى ٣٥، كانت في الميد","٣٥ سلايد")]},
+   {w:"العصر", t:[T("para2","para","من سلايد ٣٦ إلى ٦٠","٢٥ سلايد")]},
+   {w:"الليل", t:[T("para3","para","من سلايد ٦١ إلى ٨٢","٢٢ سلايد"), T("paraterms","para","المصطلحات، لأن الأسئلة خيارات وصح وخطأ ومصطلحات")]}]},
+ {w:2, d:"2026-12-27", l:"الأحد ٢٧ ديسمبر", s:"para", s2:"bio", tip:"بعد الاختبار ترجعين للكيمياء الحيوية، مراجعة من أوراق الملخص.", b:[
+   {w:"قبل الاختبار", t:[T("paralast","para","نظرة على المصطلحات")]},
+   {w:"١١ الصبح", t:[X("para")]},
+   {w:"بعده", t:[Z("غدا وراحة ساعتين")]},
+   {w:"العصر والليل", t:[T("biorev1","bio","مراجعة الجزء الأول والثاني"), T("biorev2","bio","مراجعة الجزء الثالث"), T("biorev3","bio","أوراق الملخص الثلاث"), Z("نوم بدري", true)]}]},
+ {w:2, d:"2026-12-28", l:"الاثنين ٢٨ ديسمبر", s:"bio", tip:"آخر اختبار، وبعده خلصتي الفاينل كله 🎓", b:[
+   {w:"قبل الاختبار", t:[T("biolast","bio","الأشياء اللي تلخبطك من أوراق الملخص")]},
+   {w:"١١ الصبح", t:[X("bio")]},
+   {w:"بعده", t:[Z("خلصتي! 🎉 Soso is the best")]}]},
+];
+
+/* ── التخزين ── */
+const KEY = "soso-finals-v1";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+
+/* ── الرسم ── */
+const pad = n => String(n).padStart(2, "0");
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderExams() {
+  const now = new Date(), today = todayStr();
+  document.getElementById("exams").innerHTML = Object.entries(SUB).map(([k, s]) => {
+    const ids = DAYS.flatMap(d => d.b.flatMap(b => b.t)).filter(t => t.s === k).map(t => t.id);
+    const pct = ids.length ? Math.round(ids.filter(i => done[i]).length / ids.length * 100) : 0;
+    const ex = new Date(s.exam), finished = now > new Date(ex.getTime() + 2*3600e3);
+    const days = Math.round((new Date(s.exam.slice(0,10)) - new Date(today)) / 864e5);
+    const left = finished ? "خلص ✔" : days === 0 ? "اليوم!" : days === 1 ? "بكرة" : `باقي ${ar(days)} ${days <= 10 ? "أيام" : "يوم"}`;
+    return `<div class="ex${finished ? " done" : ""}" style="--sub:${s.c}">
+      <b>${s.name}</b><small>${s.when}</small>
+      <div class="left" style="color:${s.c}">${left}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+}
+
+function renderDays() {
+  const today = todayStr();
+  let html = "", lastW = 0;
+  for (const day of DAYS) {
+    if (day.w !== lastW) { lastW = day.w; html += `<h2 class="week">${day.w === 1 ? "الأسبوع الأول" : "الأسبوع الثاني"}</h2>`; }
+    const s = SUB[day.s], s2 = day.s2 ? SUB[day.s2] : null;
+    const items = day.b.flatMap(b => b.t).filter(t => t.id);
+    const n = items.filter(t => done[t.id]).length;
+    const cls = day.d === today ? " today" : day.d < today ? " past" : "";
+    const tag = day.d === today ? `<span class="tag now">اليوم</span>` : "";
+    const exTag = day.b.some(b => b.t.some(t => t.x)) ? `<span class="tag">يوم اختبار</span>` : "";
+    html += `<article class="day${cls}" id="d-${day.d}" style="--sub:${s.c};--sub-soft:${s.soft}">
+      <div class="day-head"><h3>${day.l}</h3>
+        <span class="chip">${s.name}</span>${s2 ? `<span class="chip" style="background:${s2.c}">${s2.name}</span>` : ""}
+        ${tag}${exTag}<span class="count">${ar(n)} من ${ar(items.length)}</span></div>
+      ${day.tip ? `<p class="day-tip">${esc(day.tip)}</p>` : ""}
+      ${day.b.map(b => `<div class="blk"><div class="when">${b.w}</div><div class="items">${b.t.map(t => {
+        if (t.x) return `<div class="item exam">اختبار ${SUB[t.x].name}، بالتوفيق 🤍</div>`;
+        if (t.z) return `<div class="item rest${t.sleep ? " sleep" : ""}">${esc(t.z)}</div>`;
+        return `<div class="item" style="--sub:${SUB[t.s].c}"><input type="checkbox" id="c-${t.id}" data-id="${t.id}"${done[t.id] ? " checked" : ""}>
+          <label for="c-${t.id}">${esc(t.text)}${t.n ? ` <span class="n">${t.n}</span>` : ""}</label></div>`;
+      }).join("")}</div></div>`).join("")}
+    </article>`;
+  }
+  document.getElementById("days").innerHTML = html;
+}
+
+document.getElementById("days").addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (!id) return;
+  if (e.target.checked) done[id] = true; else delete done[id];
+  save();
+  const art = e.target.closest(".day"), all = art.querySelectorAll("input[type=checkbox]");
+  art.querySelector(".count").textContent = `${ar([...all].filter(c => c.checked).length)} من ${ar(all.length)}`;
+  renderExams();
+});
+
+renderExams();
+renderDays();
+</script>
+</body>
+</html>
