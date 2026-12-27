@@ -149,7 +149,7 @@ function Home() {
 }
 function letter(i) {
   const [h, p] = ME.letters[i], d = document.createElement("dialog"); d.className = "ltr0"; d.setAttribute("aria-label", h);
-  d.innerHTML = `<div class="note-card">${ava(96, "float")}<h2>${h}</h2><p>${p}</p><button class="btn">🤍</button></div>`;
+  d.innerHTML = `<div class="note-card">${ava(96, "float")}<h2>${h}</h2><p>${p}</p>${ME.sign ? `<p class="sign">${ME.sign}</p>` : ""}<button class="btn">🤍</button></div>`;
   document.body.append(d); d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d) d.close(); }; d.querySelector(".btn").onclick = () => d.close(); d.showModal(); snd(2); confetti(50);
 }
 

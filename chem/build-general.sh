@@ -1,7 +1,7 @@
 #!/bin/sh
 # يصنع النسخة العامة من نفس الملفات بدون أي شي شخصي:  sh chem/build-general.sh [مكان النسخة]
 set -e
-cd "$(dirname "$0")"; out="${1:-../bio}"
+cd "$(dirname "$0")"; out="${1:-../../biochem}"
 mkdir -p "$out/img"
 cp core.js c1.js c2.js c3.js c4.js c5.js c6.js extra.js final.js games.js boards.js save.js app.js style.css "$out/"
 cp img/*.webp "$out/img/"
